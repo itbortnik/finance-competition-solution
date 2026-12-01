@@ -1,0 +1,408 @@
+{
+  "base": {
+    "as_of": "2025-06-23",
+    "start": "2025-05-25",
+    "end": "2025-06-23",
+    "inflow": 6560931.64,
+    "outflow": 5266098.47,
+    "net": 1294833.17,
+    "receivable": 1534406.44,
+    "payable": 853493.88,
+    "model_id": 1,
+    "model": {
+      "algorithm": "Ridge",
+      "candidates": [
+        {
+          "fold_max_wape": 0.7446410931941646,
+          "interpretability": 0.9,
+          "key": "ridge",
+          "name": "Ridge",
+          "noise_wape": 0.733383651857919,
+          "score": 0.7083594877285964,
+          "setting": 96,
+          "test": {
+            "mae_net": 61392.15598504187,
+            "rmse_net": 80410.52006813731,
+            "wape": 0.6511854371183035
+          },
+          "wape": 0.7319396087810365
+        },
+        {
+          "fold_max_wape": 0.7576390671684412,
+          "interpretability": 0.6,
+          "key": "forest",
+          "name": "Случайный лес",
+          "noise_wape": 0.7460136834054382,
+          "score": 0.7336977938321553,
+          "setting": 7,
+          "test": {
+            "mae_net": 61716.958441768285,
+            "rmse_net": 80232.31656712918,
+            "wape": 0.6520145431052238
+          },
+          "wape": 0.7461936996712359
+        },
+        {
+          "fold_max_wape": 0.86639512176017,
+          "interpretability": 1,
+          "key": "seasonal",
+          "name": "Сезонный ориентир",
+          "noise_wape": 0.8481796637038412,
+          "score": 0.8109661730102875,
+          "setting": null,
+          "test": {
+            "mae_net": 73501.11621118012,
+            "rmse_net": 92371.54613607915,
+            "wape": 0.7692328604557801
+          },
+          "wape": 0.8405794427147308
+        }
+      ],
+      "horizon": 14,
+      "importance": [
+        {
+          "group": "Известные счета",
+          "wape_increase": 0.05946343750500549
+        },
+        {
+          "group": "Филиал",
+          "wape_increase": 0.05157379605162682
+        },
+        {
+          "group": "История платежей",
+          "wape_increase": 0.016727666289617527
+        },
+        {
+          "group": "Горизонт и время",
+          "wape_increase": 0.010575682743449777
+        },
+        {
+          "group": "Календарь",
+          "wape_increase": 0.004470402172164434
+        }
+      ],
+      "sample_count": 1449,
+      "test_end": "2025-06-23",
+      "test_start": "2025-05-14"
+    },
+    "forecast_totals": {
+      "negative_days": 1,
+      "net_total": 415773.77,
+      "shortfall_days": 0
+    },
+    "drift": {
+      "detected": false,
+      "inflow_change": 0.1192537882340803,
+      "outflow_change": 0.022293550081176842,
+      "reason": "Первое обучение",
+      "recent_days": 28,
+      "reference_days": 56,
+      "threshold": 0.2
+    },
+    "imports": [
+      {
+        "message": "Источники не изменились",
+        "sources": [
+          {
+            "changed": 0,
+            "duplicates": 1,
+            "problems": [
+              {
+                "error": "[<class 'decimal.ConversionSyntax'>]",
+                "row": 650
+              }
+            ],
+            "rejected": 1,
+            "seen": 650,
+            "source": "CSV"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "DBM"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "JSON"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "SQLite"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "XML"
+          }
+        ]
+      },
+      {
+        "message": "Первое обучение",
+        "sources": [
+          {
+            "changed": 648,
+            "duplicates": 1,
+            "problems": [
+              {
+                "error": "[<class 'decimal.ConversionSyntax'>]",
+                "row": 650
+              }
+            ],
+            "rejected": 1,
+            "seen": 650,
+            "source": "CSV"
+          },
+          {
+            "changed": 648,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "DBM"
+          },
+          {
+            "changed": 648,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "JSON"
+          },
+          {
+            "changed": 648,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "SQLite"
+          },
+          {
+            "changed": 648,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "XML"
+          }
+        ]
+      }
+    ]
+  },
+  "shift": {
+    "as_of": "2025-08-04",
+    "start": "2025-07-06",
+    "end": "2025-08-04",
+    "inflow": 6213886.24,
+    "outflow": 7921053.14,
+    "net": -1707166.9,
+    "receivable": 1676461.64,
+    "payable": 1429487.74,
+    "model_id": 2,
+    "model": {
+      "algorithm": "Ridge",
+      "candidates": [
+        {
+          "fold_max_wape": 0.7612289763070769,
+          "interpretability": 0.9,
+          "key": "ridge",
+          "name": "Ridge",
+          "noise_wape": 0.7085633925304189,
+          "score": 0.6884725601629005,
+          "setting": 4,
+          "test": {
+            "mae_net": 81174.93538242704,
+            "rmse_net": 105538.87860453535,
+            "wape": 0.7470124509572726
+          },
+          "wape": 0.7056909387533347
+        },
+        {
+          "fold_max_wape": 0.795300986009659,
+          "interpretability": 0.6,
+          "key": "forest",
+          "name": "Случайный лес",
+          "noise_wape": 0.7243705294435607,
+          "score": 0.7207561899970419,
+          "setting": 7,
+          "test": {
+            "mae_net": 80282.40027816198,
+            "rmse_net": 104217.17118934571,
+            "wape": 0.7468571925670756
+          },
+          "wape": 0.7255494557536883
+        },
+        {
+          "fold_max_wape": 0.8887922023882984,
+          "interpretability": 1,
+          "key": "seasonal",
+          "name": "Сезонный ориентир",
+          "noise_wape": 0.8318819389028986,
+          "score": 0.8002529933246957,
+          "setting": null,
+          "test": {
+            "mae_net": 89971.6852657005,
+            "rmse_net": 116689.35519290723,
+            "wape": 0.8377109425810048
+          },
+          "wape": 0.8246834671802112
+        }
+      ],
+      "horizon": 14,
+      "importance": [
+        {
+          "group": "Известные счета",
+          "wape_increase": 0.07677315073711666
+        },
+        {
+          "group": "Филиал",
+          "wape_increase": 0.03932852900598671
+        },
+        {
+          "group": "История платежей",
+          "wape_increase": 0.012639535431934745
+        },
+        {
+          "group": "Горизонт и время",
+          "wape_increase": 0.010327671176953435
+        },
+        {
+          "group": "Календарь",
+          "wape_increase": 0.01023708313926186
+        }
+      ],
+      "sample_count": 1449,
+      "test_end": "2025-08-04",
+      "test_start": "2025-06-25"
+    },
+    "forecast_totals": {
+      "negative_days": 9,
+      "net_total": -55601.71,
+      "shortfall_days": 0
+    },
+    "drift": {
+      "detected": true,
+      "inflow_change": -0.0009044495119718413,
+      "outflow_change": 0.5537086942460864,
+      "reason": "Обнаружен дрейф",
+      "recent_days": 28,
+      "reference_days": 56,
+      "threshold": 0.2
+    },
+    "imports": [
+      {
+        "message": "Обнаружен дрейф",
+        "sources": [
+          {
+            "changed": 60,
+            "duplicates": 1,
+            "problems": [
+              {
+                "error": "[<class 'decimal.ConversionSyntax'>]",
+                "row": 701
+              }
+            ],
+            "rejected": 1,
+            "seen": 701,
+            "source": "CSV"
+          },
+          {
+            "changed": 60,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 698,
+            "source": "DBM"
+          },
+          {
+            "changed": 59,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 699,
+            "source": "JSON"
+          },
+          {
+            "changed": 57,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 698,
+            "source": "SQLite"
+          },
+          {
+            "changed": 57,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 698,
+            "source": "XML"
+          }
+        ]
+      },
+      {
+        "message": "Источники не изменились",
+        "sources": [
+          {
+            "changed": 0,
+            "duplicates": 1,
+            "problems": [
+              {
+                "error": "[<class 'decimal.ConversionSyntax'>]",
+                "row": 650
+              }
+            ],
+            "rejected": 1,
+            "seen": 650,
+            "source": "CSV"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "DBM"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "JSON"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "SQLite"
+          },
+          {
+            "changed": 0,
+            "duplicates": 0,
+            "problems": [],
+            "rejected": 0,
+            "seen": 648,
+            "source": "XML"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Денежные потоки</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body data-interval="{{ interval }}">
+  <header class="top">
+    <div class="top-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">₽</span> Денежные потоки</a>
+      <nav aria-label="Разделы">
+        <a href="#overview">Обзор</a><a href="#forecast">Прогноз</a>
+        <a href="#quality">Модели</a><a href="#monitor">Обновления</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="intro">
+      <div>
+        <p id="demo-label" class="eyebrow" hidden>Демонстрационные данные</p>
+        <h1>Финансовый обзор</h1>
+      </div>
+      <p class="snapshot" id="snapshot">Запрашиваем снимок…</p>
+    </div>
+    <p id="message" class="message" role="status" hidden></p>
+    <p id="empty" class="panel" hidden>Пока нет опубликованных данных. Запустите загрузку или используйте демонстрационный режим.</p>
+    <div id="dashboard" hidden>
+      <form id="filters" class="filters">
+        <label>Филиал<select id="branch" name="branch"><option value="">Все филиалы</option></select></label>
+        <label>Начало периода<input id="start" type="date" name="start" required></label>
+        <label>Конец периода<input id="end" type="date" name="end" required></label>
+        <button type="submit">Применить</button>
+        <button type="button" class="secondary" id="clear-filters">Сбросить</button>
+      </form>
+
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="section-head"><h2 id="overview-title">Движение денег</h2><a id="export-history" class="download">Скачать факт CSV</a></div>
+        <div class="kpis" id="cash-kpis"></div>
+        <div class="layout">
+          <article class="panel">
+            <h3>Поступления и выплаты по дням</h3>
+            <div class="legend"><span class="inflow">Поступления</span><span class="outflow">Выплаты</span><span class="net">Чистый поток</span></div>
+            <canvas id="history-chart" tabindex="0" role="img" aria-label="График денежных потоков по дням. Стрелки переключают даты."></canvas>
+            <p class="chart-reader" id="history-detail" aria-live="polite"></p>
+          </article>
+          <article class="panel">
+            <h3>Расчёты с контрагентами</h3>
+            <p class="subtle" id="working-time"></p>
+            <dl class="facts" id="working-facts"></dl>
+            <p class="small">Дни оборота оценены по открытым счетам и объёму выставленных счетов за выбранный период.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="forecast" aria-labelledby="forecast-title">
+        <div class="section-head"><h2 id="forecast-title">Прогноз на 14 дней</h2><a id="export-forecast" class="download">Скачать прогноз CSV</a></div>
+        <div class="kpis forecast-kpis" id="future-kpis"></div>
+        <article class="panel">
+          <h3>Чистый денежный поток по дням</h3>
+          <div class="legend"><span class="net">Прогноз</span><span class="range">Исторический диапазон ошибки</span></div>
+          <canvas id="forecast-chart" tabindex="0" role="img" aria-label="Прогноз чистого потока и диапазон ошибки. Стрелки переключают даты."></canvas>
+          <p class="chart-reader" id="forecast-detail" aria-live="polite"></p>
+          <p class="small">Границы основаны на 10-м и 90-м процентилях ошибок теста. Накопленный поток рассчитан с нулевым начальным остатком.</p>
+          <details>
+            <summary>Сценарий изменения платежей</summary>
+            <div class="actions stress">
+              <label>Изменение поступлений, %<input id="stress-in" type="number" min="-100" max="200" value="-10"></label>
+              <label>Изменение выплат, %<input id="stress-out" type="number" min="-100" max="200" value="15"></label>
+            </div>
+            <dl class="facts" id="stress-facts" aria-live="polite"></dl>
+            <p class="small">Сценарий умножает прогнозные суммы на указанные коэффициенты для каждого дня. Это оценка чувствительности.</p>
+          </details>
+          <details><summary>Таблица прогноза по дням</summary><div class="table-wrap" id="forecast-table"></div></details>
+        </article>
+      </section>
+
+      <section aria-labelledby="behavior-title">
+        <div class="section-head"><h2 id="behavior-title">Платёжное поведение</h2></div>
+        <div class="layout equal">
+          <article class="panel">
+            <h3>Соблюдение сроков</h3>
+            <div class="table-wrap" id="payment-table"></div>
+            <h3 class="spaced">Откуда приходят и куда уходят деньги</h3>
+            <div class="table-wrap" id="category-table"></div>
+          </article>
+          <article class="panel">
+            <h3>Средний чистый поток по дням недели</h3>
+            <div id="weekday-chart" class="weekdays"></div>
+            <h3 class="spaced">Связь сроков и фактических платежей</h3>
+            <dl class="facts" id="signals"></dl>
+            <p class="small">Корреляция сравнивает дневные суммы по сроку и фактической дате оплаты. Она показывает связь между рядами. Причину задержек по ней установить нельзя.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="quality" aria-labelledby="quality-title">
+        <div class="section-head"><h2 id="quality-title">Качество прогноза</h2></div>
+        <article class="panel">
+          <h3 id="model-title"></h3>
+          <p class="subtle" id="model-period"></p>
+          <div class="table-wrap" id="model-table"></div>
+          <details><summary>Вклад групп признаков</summary>
+            <div class="table-wrap" id="feature-table"></div>
+            <p class="small">Рост ошибки при перемешивании группы показывает, насколько модель использует этот сигнал. Прошлые ошибки рассчитаны на тестовых данных.</p>
+          </details>
+        </article>
+      </section>
+    </div>
+
+    <section id="monitor" aria-labelledby="monitor-title">
+      <div class="section-head"><h2 id="monitor-title">Обновления</h2></div>
+      <article class="panel">
+        <p class="subtle" id="schedule"></p>
+        <form id="login" class="operator-form" hidden>
+          <label>Пароль оператора<input type="password" id="password" autocomplete="current-password" required></label>
+          <button type="submit">Войти</button>
+        </form>
+        <p id="login-disabled" hidden>Режим оператора выключен.</p>
+        <div id="operator" hidden>
+          <div class="actions">
+            <button type="button" data-job="update">Обновить сейчас</button>
+            <button type="button" data-job="train" class="secondary">Переобучить модель</button>
+            {% if demo_enabled %}<button type="button" data-job="shift" class="secondary">Загрузить сценарий дрейфа</button>{% endif %}
+            <button type="button" id="logout" class="secondary">Выйти</button>
+          </div>
+          <p id="operator-message" role="status"></p>
+          <dl class="facts" id="drift-facts"></dl>
+          <h3 class="spaced">Журнал запусков</h3>
+          <div class="job-list" id="jobs"></div>
+          <details><summary>Версии моделей</summary><div class="table-wrap" id="versions"></div></details>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
